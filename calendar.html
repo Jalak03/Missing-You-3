@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>page 2 · 2026 calendar & letters</title>
+    <!-- same cute fonts as page 1 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <!-- 
+        ========== PAGE 2 CSS ONLY ==========
+        all styles for second page are here
+    -->
+    <style>
+        /* === reset (light, only for this page) === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fbe9f2;  /* soft blush, matches page 1 vibe */
+            background-image: radial-gradient(circle at 20% 30%, #ffe2ed 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, #ffd9e8 0%, transparent 50%);
+            min-height: 100vh;
+            font-family: 'Quicksand', sans-serif;
+            padding: 2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* main card for page 2 (like a diary) */
+        .page-two {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 248, 250, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 70px 70px 50px 50px;
+            box-shadow: 0 25px 40px rgba(170, 100, 130, 0.25), 0 0 0 7px #ffffff, 0 30px 0 #d6a5bc;
+            padding: 2.8rem 2.5rem;
+            border: 4px solid white;
+        }
+
+        /* header with connection to all pages */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            border-bottom: 4px dashed #ffc1d0;
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .page-header h2 {
+            font-size: 2.5rem;
+            font-family: 'Patrick Hand', cursive;
+            background: linear-gradient(145deg, #b96f90, #a14f77);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* navigation links for all pages */
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            background: #ffe2f0;
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            border: 3px solid white;
+            box-shadow: 0 5px 0 #cf9db3;
+            font-family: 'Patrick Hand', cursive;
+            color: #8d4f6b;
+            text-decoration: none;
+            transition: 0.1s ease;
+        }
+        .nav-link:hover {
+            background: #ffd5e6;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 0 #c08aa5;
+        }
+        .nav-link.active {
+            background: #ffc1d4;
+            color: #722f4f;
+            box-shadow: 0 5px 0 #b37b96;
+        }
+
+        /* calendar intro */
+        .calendar-intro {
+            text-align: center;
+            margin: 1rem 0 2rem;
+        }
+        .calendar-intro p {
+            font-size: 1.5rem;
+            background: #ffe6f1;
+            display: inline-block;
+            padding: 0.5rem 2.5rem;
+            border-radius: 60px;
+            border: 4px solid white;
+            box-shadow: 0 6px 0 #d6a2b9;
+            font-family: 'Patrick Hand', cursive;
+            color: #9a4d6d;
+        }
+
+        /* month selector */
+        .month-selector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        .month-btn {
+            background: #ffc1d4;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 4px solid white;
+            box-shadow: 0 5px 0 #b37b96;
+            transition: 0.1s;
+            color: #722f4f;
+        }
+        .month-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #b37b96;
+            background: #ffc9da;
+        }
+        #currentMonth {
+            font-size: 2rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #b45b82;
+            background: white;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            border: 4px solid #ffb6cc;
+            box-shadow: 0 5px 0 #d6a2b9;
+        }
+
+        /* calendar grid */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .weekday {
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: #b95f86;
+            background: #ffeef5;
+            padding: 0.5rem 0;
+            border-radius: 30px;
+            border: 3px solid white;
+            box-shadow: 0 4px 0 #d6a2b7;
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        .calendar-day {
+            background: #fff2fa;
+            border-radius: 30px;
+            padding: 1rem 0.3rem;
+            border: 4px solid white;
+            box-shadow: 0 8px 0 #d6a2b9;
+            text-align: center;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .calendar-day:hover {
+            transform: translateY(-6px);
+            background: #fff0fa;
+            box-shadow: 0 10px 0 #c28dab;
+        }
+        .calendar-day.selected {
+            background: #ffd9e8;
+            border: 5px solid #ffb0c8;
+            box-shadow: 0 8px 0 #b37b96;
+            transform: scale(1.02);
+        }
+
+        .day-number {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #b95f83;
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #ffc0d0;
+            margin-bottom: 0.3rem;
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        .day-note-preview {
+            font-size: 0.75rem;
+            color: #ac6080;
+            background: #ffe4f0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 30px;
+            border: 1px solid white;
+            max-width: 90%;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .empty-day {
+            background: #ffe3ed80;
+            border: 4px dashed #ffb7cc;
+            border-radius: 30px;
+            min-height: 100px;
+            box-shadow: none;
+            opacity: 0.6;
+        }
+
+        /* writing section */
+        .write-letter-section {
+            margin-top: 2.5rem;
+            background: #ffecf3f0;
+            border-radius: 60px 60px 30px 30px;
+            padding: 2rem 2.2rem;
+            border: 5px solid white;
+            box-shadow: 0 12px 0 #d0a0b6;
+            transition: all 0.2s;
+        }
+
+        .write-letter-section h3 {
+            font-size: 2rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #b06386;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border-bottom: 3px dotted #febfd2;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .letter-input-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .letter-input-area label {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #a85178;
+            background: #ffe2f0;
+            padding: 0.5rem 1.8rem;
+            border-radius: 50px;
+            border: 3px solid white;
+            width: fit-content;
+            font-family: 'Patrick Hand', cursive;
+        }
+        .letter-input-area textarea {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            padding: 1.2rem;
+            border-radius: 40px;
+            border: 4px solid #ffbfd3;
+            background: #fffafd;
+            box-shadow: inset 0 4px 8px #ffdeec;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        .letter-input-area textarea:focus {
+            outline: none;
+            border-color: #f8a9c3;
+            background: #ffffff;
+        }
+
+        .save-button {
+            background: #ffc1d4;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #722f4f;
+            border: 4px solid white;
+            box-shadow: 0 7px 0 #b37b96;
+            cursor: pointer;
+            transition: 0.1s;
+            width: fit-content;
+            margin-top: 0.5rem;
+        }
+        .save-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 0 #b37b96;
+            background: #ffc9da;
+        }
+
+        /* MISSING YOU SECTION */
+        .missing-section {
+            margin-top: 3rem;
+            background: #ffe2f0f2;
+            border-radius: 60px;
+            padding: 2rem 2.5rem;
+            border: 5px solid white;
+            box-shadow: 0 12px 0 #cda1b5;
+            text-align: center;
+        }
+        .missing-section h3 {
+            font-size: 2.2rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #b45b82;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .missing-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #5e3f4e;
+            background: #fff6fcb3;
+            padding: 2rem;
+            border-radius: 50px;
+            border: 3px solid white;
+            white-space: pre-line;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .missing-text i {
+            color: #c25983;
+            font-size: 1.4rem;
+        }
+        .missing-days-counter {
+            display: inline-block;
+            background: #ffc1d4;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            font-size: 1.8rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #722f4f;
+            border: 4px solid white;
+            box-shadow: 0 5px 0 #b37b96;
+            margin-top: 1rem;
+        }
+
+        /* LDR section */
+        .ldr-section {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .date-ideas, .activities-box {
+            background: #fff2f9f2;
+            border-radius: 50px;
+            padding: 1.8rem 1.8rem;
+            border: 5px solid white;
+            box-shadow: 0 10px 0 #cda1b5;
+        }
+
+        .date-ideas h4, .activities-box h4 {
+            font-size: 2rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #b45b82;
+            border-bottom: 3px dotted #ffb6cc;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .date-ideas ul, .activities-box ul {
+            list-style: none;
+        }
+        .date-ideas li, .activities-box li {
+            font-size: 1.2rem;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.8rem;
+            background: #ffe6f1;
+            border-radius: 40px;
+            border: 3px solid white;
+            box-shadow: 0 4px 0 #cb99b0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+            color: #743f58;
+        }
+
+        /* memory strip */
+        .memory-strip {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0 1rem;
+            flex-wrap: wrap;
+        }
+        .memory-item {
+            background: #ffe2f0;
+            border-radius: 50px;
+            padding: 0.8rem 1.6rem;
+            border: 4px solid white;
+            box-shadow: 0 6px 0 #cf99b1;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #9f4f71;
+        }
+
+        .page-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 2.5rem;
+            color: #b4839b;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 700px) {
+            .ldr-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE 2 - 2026 calendar + letters + missing section -->
+    <div class="page-two">
+        <!-- header with links to all pages -->
+        <div class="page-header">
+            <h2>📅 2026 calendar of letters</h2>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">💗 page 1</a>
+                <a href="calendar.html" class="nav-link active">📅 page 2</a>
+                <a href="activities.html" class="nav-link">🎵 page 3</a>
+            </div>
+        </div>
+
+        <!-- cute intro -->
+        <div class="calendar-intro">
+            <p>💌 click any day to write your letter 💌</p>
+        </div>
+
+        <!-- month selector for 2026 -->
+        <div class="month-selector">
+            <button class="month-btn" id="prevMonth">◀</button>
+            <span id="currentMonth">January 2026</span>
+            <button class="month-btn" id="nextMonth">▶</button>
+        </div>
+
+        <!-- calendar grid - dynamically filled with JS -->
+        <div class="calendar-grid" id="calendarGrid">
+            <!-- weekdays will be added by JS, then days -->
+        </div>
+
+        <!-- writing section - changes based on selected day -->
+        <div class="write-letter-section" id="writeSection">
+            <h3>✍️ write your letter</h3>
+            <div class="letter-input-area">
+                <label for="todayLetter" id="dayLabel">📅 click a day to start</label>
+                <textarea id="todayLetter" rows="4" placeholder="darling, today I want to tell you..."></textarea>
+                <button class="save-button" id="saveLetterBtn">💾 save for this day</button>
+            </div>
+        </div>
+
+        <!-- Missing You Section -->
+        <div class="missing-section">
+            <h3>💔 missing you extra today 💔</h3>
+            <div class="missing-text">
+                <i>"when your phone is quiet, my heart misses the sound of you"</i><br><br>
+                it's been <span class="missing-days-counter" id="daysWithoutPhone">4</span> days since your parents took your phone.<br>
+                the silence feels louder each day, but i know you'd text me if you could.<br>
+                i keep imagining what you'd say - probably something silly to make me smile.<br>
+                i'm counting down until i hear that ping again. until then,<br>
+                <b>i'm saving all my love in these letters for you.</b><br><br>
+                <span style="font-size: 1.5rem;">🕯️✨💫</span>
+            </div>
+        </div>
+
+        <!-- LDR date ideas + activities -->
+        <div class="ldr-section">
+            <div class="date-ideas">
+                <h4>🎧 ldr date ideas</h4>
+                <ul>
+                    <li>🎬 watch a movie together on video call</li>
+                    <li>🍜 order same food & eat 'together'</li>
+                    <li>🎮 play online games (skribbl, ludo)</li>
+                    <li>🌃 stargaze while on phone</li>
+                    <li>📖 read a book to each other</li>
+                    <li>🎵 make a shared playlist</li>
+                    <li>☕ virtual coffee/tea date</li>
+                    <li>📝 write a story together on google docs</li>
+                </ul>
+            </div>
+            <div class="activities-box">
+                <h4>🎨 creative activities</h4>
+                <ul>
+                    <li>📸 red plaid / deep blue photo collage</li>
+                    <li>🧵 friendship bracelet (mail it!)</li>
+                    <li>📦 30 little reasons jar</li>
+                    <li>🎥 daily video clips → stitch together</li>
+                    <li>🖼️ pixel patterns fold-out card</li>
+                    <li>🍪 bake his favourite cookies</li>
+                    <li>💌 write physical letters to mail</li>
+                    <li>🎨 paint together over video call</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- memory strip -->
+        <div class="memory-strip">
+            <span class="memory-item">📸 red plaid</span>
+            <span class="memory-item">💙 deep blue pattern</span>
+            <span class="memory-item">🧡 pixel hearts</span>
+            <span class="memory-item">🖼️ magazine cutouts</span>
+            <span class="memory-item">💜 his favourite colour</span>
+        </div>
+
+        <!-- page footer -->
+        <div class="page-footer">
+            <span>♡ page 2/4 · 2026 calendar & letters ♡</span>
+        </div>
+    </div>
+
+    <!-- JavaScript for interactive calendar and missing section -->
+    <script>
+        (function() {
+            // Calendar data for 2026
+            const months = [
+                "January 2026", "February 2026", "March 2026", "April 2026",
+                "May 2026", "June 2026", "July 2026", "August 2026",
+                "September 2026", "October 2026", "November 2026", "December 2026"
+            ];
+            
+            // First day of each month in 2026 (0 = Monday, 1 = Tuesday, etc.)
+            const firstDayOfMonth = [
+                3,  // Jan 1 2026 is Thursday (index 3 if Monday=0)
+                6,  // Feb 1 2026 is Sunday (index 6)
+                6,  // Mar 1 2026 is Sunday (index 6)
+                2,  // Apr 1 2026 is Wednesday (index 2)
+                4,  // May 1 2026 is Friday (index 4)
+                0,  // Jun 1 2026 is Monday (index 0)
+                2,  // Jul 1 2026 is Wednesday (index 2)
+                5,  // Aug 1 2026 is Saturday (index 5)
+                1,  // Sep 1 2026 is Tuesday (index 1)
+                3,  // Oct 1 2026 is Thursday (index 3)
+                6,  // Nov 1 2026 is Sunday (index 6)
+                1   // Dec 1 2026 is Tuesday (index 1)
+            ];
+            
+            // Days in each month for 2026
+            const daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+            
+            let currentMonthIndex = 0; // January
+            const calendarGrid = document.getElementById('calendarGrid');
+            const currentMonthSpan = document.getElementById('currentMonth');
+            const prevBtn = document.getElementById('prevMonth');
+            const nextBtn = document.getElementById('nextMonth');
+            
+            // Notes storage with month and day
+            let notes = JSON.parse(localStorage.getItem('calendarNotes2026')) || {};
+            
+            // DOM elements
+            const dayLabel = document.getElementById('dayLabel');
+            const textarea = document.getElementById('todayLetter');
+            const saveBtn = document.getElementById('saveLetterBtn');
+            
+            // Function to render calendar
+            function renderCalendar() {
+                const month = months[currentMonthIndex];
+                currentMonthSpan.textContent = month;
+                
+                // Clear grid
+                calendarGrid.innerHTML = '';
+                
+                // Add weekdays
+                const weekdays = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+                weekdays.forEach(day => {
+                    const weekdayDiv = document.createElement('div');
+                    weekdayDiv.className = 'weekday';
+                    weekdayDiv.textContent = day;
+                    calendarGrid.appendChild(weekdayDiv);
+                });
+                
+                // Add empty cells for days before month starts
+                let firstDay = firstDayOfMonth[currentMonthIndex];
+                for (let i = 0; i < firstDay; i++) {
+                    const emptyDiv = document.createElement('div');
+                    emptyDiv.className = 'empty-day';
+                    calendarGrid.appendChild(emptyDiv);
+                }
+                
+                // Add days of month
+                const totalDays = daysInMonth[currentMonthIndex];
+                for (let day = 1; day <= totalDays; day++) {
+                    const dayDiv = document.createElement('div');
+                    dayDiv.className = 'calendar-day';
+                    dayDiv.setAttribute('data-day', day);
+                    dayDiv.setAttribute('data-month', currentMonthIndex);
+                    
+                    const dayNumberSpan = document.createElement('span');
+                    dayNumberSpan.className = 'day-number';
+                    dayNumberSpan.textContent = day;
+                    
+                    const previewSpan = document.createElement('span');
+                    previewSpan.className = 'day-note-preview';
+                    
+                    // Check if there's a note for this day/month
+                    const noteKey = `${currentMonthIndex}-${day}`;
+                    if (notes[noteKey]) {
+                        previewSpan.textContent = notes[noteKey].substring(0, 15) + (notes[noteKey].length > 15 ? '...' : '');
+                    }
+                    
+                    dayDiv.appendChild(dayNumberSpan);
+                    dayDiv.appendChild(previewSpan);
+                    
+                    // Add click event
+                    dayDiv.addEventListener('click', function() {
+                        // Remove selected from all days
+                        document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('selected'));
+                        this.classList.add('selected');
+                        
+                        const selectedDay = this.dataset.day;
+                        const selectedMonth = currentMonthIndex;
+                        dayLabel.innerText = `📅 ${months[selectedMonth]} · day ${selectedDay}`;
+                        
+                        const noteKey = `${selectedMonth}-${selectedDay}`;
+                        if (notes[noteKey]) {
+                            textarea.value = notes[noteKey];
+                        } else {
+                            textarea.value = '';
+                        }
+                    });
+                    
+                    calendarGrid.appendChild(dayDiv);
+                }
+                
+                // Add empty cells at the end to complete grid
+                const totalCells = Math.ceil((firstDay + totalDays) / 7) * 7;
+                const remainingCells = totalCells - (firstDay + totalDays);
+                for (let i = 0; i < remainingCells; i++) {
+                    const emptyDiv = document.createElement('div');
+                    emptyDiv.className = 'empty-day';
+                    calendarGrid.appendChild(emptyDiv);
+                }
+            }
+            
+            // Month navigation
+            prevBtn.addEventListener('click', () => {
+                currentMonthIndex = (currentMonthIndex - 1 + 12) % 12;
+                renderCalendar();
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                currentMonthIndex = (currentMonthIndex + 1) % 12;
+                renderCalendar();
+            });
+            
+            // Save button
+            if (saveBtn) {
+                saveBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const selected = document.querySelector('.calendar-day.selected');
+                    if (!selected) {
+                        alert('🌸 first click on a day in the calendar');
+                        return;
+                    }
+                    
+                    const dayNum = selected.dataset.day;
+                    const monthNum = selected.dataset.month || currentMonthIndex;
+                    const note = textarea.value.trim();
+                    
+                    if (note === '') {
+                        alert('💌 write something sweet before saving');
+                        return;
+                    }
+                    
+                    const noteKey = `${monthNum}-${dayNum}`;
+                    notes[noteKey] = note;
+                    
+                    // Save to localStorage
+                    localStorage.setItem('calendarNotes2026', JSON.stringify(notes));
+                    
+                    // Update preview
+                    const preview = selected.querySelector('.day-note-preview');
+                    if (preview) {
+                        preview.textContent = note.substring(0, 15) + (note.length > 15 ? '...' : '');
+                    }
+                    
+                    alert(`❤️ letter for ${months[monthNum]} day ${dayNum} saved!`);
+                });
+            }
+            
+            // Initial render
+            renderCalendar();
+            
+            // Missing days counter
+            const daysCounter = document.getElementById('daysWithoutPhone');
+            daysCounter.textContent = '4';
+            
+            // Allow clicking on counter to update
+            daysCounter.addEventListener('click', function() {
+                let newDays = prompt('How many days has it been?', this.textContent);
+                if (newDays && !isNaN(newDays)) {
+                    this.textContent = newDays;
+                }
+            });
+            
+            console.log('page 2 ready · 2026 calendar loaded');
+        })();
+    </script>
+</body>
+</html>

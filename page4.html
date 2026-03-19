@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>page 4 · our love story · aabhash ♡ jalak</title>
+    <!-- same cute fonts as other pages -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* === reset === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fbe9f2;
+            background-image: radial-gradient(circle at 20% 30%, #ffe2ed 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, #ffd9e8 0%, transparent 50%);
+            min-height: 100vh;
+            font-family: 'Quicksand', sans-serif;
+            padding: 2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* main card */
+        .page-four {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 248, 250, 0.9);
+            backdrop-filter: blur(8px);
+            border-radius: 70px 70px 50px 50px;
+            box-shadow: 0 25px 40px rgba(170, 100, 130, 0.25), 0 0 0 7px #ffffff, 0 30px 0 #d6a5bc;
+            padding: 2.8rem 2.5rem;
+            border: 4px solid white;
+        }
+
+        /* header with navigation to all pages */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            border-bottom: 4px dashed #ffc1d0;
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .page-header h2 {
+            font-size: 2.5rem;
+            font-family: 'Patrick Hand', cursive;
+            background: linear-gradient(145deg, #b96f90, #a14f77);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* navigation links for all pages */
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            background: #ffe2f0;
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            border: 3px solid white;
+            box-shadow: 0 5px 0 #cf9db3;
+            font-family: 'Patrick Hand', cursive;
+            color: #8d4f6b;
+            text-decoration: none;
+            transition: 0.1s ease;
+        }
+        .nav-link:hover {
+            background: #ffd5e6;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 0 #c08aa5;
+        }
+        .nav-link.active {
+            background: #ffc1d4;
+            color: #722f4f;
+            box-shadow: 0 5px 0 #b37b96;
+        }
+
+        /* page intro */
+        .page-intro {
+            text-align: center;
+            margin: 1rem 0 2rem;
+        }
+        .page-intro p {
+            font-size: 1.5rem;
+            background: #ffe6f1;
+            display: inline-block;
+            padding: 0.5rem 2.5rem;
+            border-radius: 60px;
+            border: 4px solid white;
+            box-shadow: 0 6px 0 #d6a2b9;
+            font-family: 'Patrick Hand', cursive;
+            color: #9a4d6d;
+        }
+
+        /* ZODIAC COMPATIBILITY SECTION */
+        .zodiac-section {
+            background: #fff2f9f2;
+            border-radius: 60px;
+            padding: 1.5rem;
+            border: 5px solid white;
+            box-shadow: 0 12px 0 #cda1b5;
+            margin-bottom: 2.5rem;
+        }
+        .zodiac-section h3 {
+            font-size: 2rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #b45b82;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 3px dotted #ffb6cc;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .zodiac-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .zodiac-card {
+            background: #ffe6f1;
+            border-radius: 40px;
+            padding: 1rem 1.5rem;
+            border: 4px solid white;
+            box-shadow: 0 6px 0 #cb99b0;
+            text-align: center;
+            min-width: 160px;
+        }
+        .zodiac-name {
+            font-size: 1.8rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #722f4f;
+        }
+        .zodiac-sign {
+            font-size: 2.5rem;
+            margin: 0.3rem 0;
+        }
+        .zodiac-date {
+            font-size: 1rem;
+            color: #9f4f71;
+        }
+        .compatibility-heart {
+            font-size: 2.5rem;
+            color: #ff6b9d;
+            animation: pulse 2s infinite;
+        }
+        .compatibility-text {
+            font-size: 1.3rem;
+            color: #b45b82;
+            font-family: 'Patrick Hand', cursive;
+            background: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            border: 3px solid #ffb6cc;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* LOVE LETTER SECTION - BIG MESSAGE */
+        .love-letter-section {
+            background: #ffe2f0f2;
+            border-radius: 60px;
+            padding: 2.5rem;
+            border: 5px solid white;
+            box-shadow: 0 15px 0 #cda1b5;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .love-letter-section::before {
+            content: '❤️';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 2rem;
+            opacity: 0.2;
+            transform: rotate(-15deg);
+        }
+        .love-letter-section::after {
+            content: '❤️';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 2rem;
+            opacity: 0.2;
+            transform: rotate(15deg);
+        }
+        .love-letter-section h3 {
+            font-size: 2.5rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #b45b82;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        .love-letter-content {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #722f4f;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 2.5rem;
+            border-radius: 50px;
+            border: 4px solid white;
+            box-shadow: inset 0 2px 10px #ffd9e8;
+            position: relative;
+            z-index: 2;
+            white-space: pre-line;
+            backdrop-filter: blur(5px);
+        }
+        .love-letter-content p {
+            margin-bottom: 1.2rem;
+        }
+        .love-letter-content i {
+            color: #ff6b9d;
+            font-size: 1.5rem;
+        }
+        .signature {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 2rem;
+            color: #b45b82;
+            text-align: right;
+            margin-top: 2rem;
+            border-top: 3px dotted #ffb6cc;
+            padding-top: 1rem;
+        }
+
+        /* COUNTDOWN TOGETHER */
+        .countdown-mini {
+            background: #fff2f9f2;
+            border-radius: 40px;
+            padding: 1rem 2rem;
+            border: 4px solid white;
+            box-shadow: 0 8px 0 #cda1b5;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .countdown-mini p {
+            font-size: 1.3rem;
+            color: #722f4f;
+        }
+        .countdown-mini span {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 2rem;
+            color: #ff6b9d;
+            display: inline-block;
+            margin: 0 0.5rem;
+        }
+
+        /* SLEEP SCHEDULE MESSAGE */
+        .sleep-schedule {
+            background: #ffe6f1;
+            border-radius: 60px;
+            padding: 1.2rem 2rem;
+            border: 4px solid white;
+            box-shadow: 0 6px 0 #cb99b0;
+            text-align: center;
+            font-size: 1.2rem;
+            color: #722f4f;
+            margin: 1.5rem 0;
+            animation: glow 2s infinite;
+        }
+        @keyframes glow {
+            0% { box-shadow: 0 6px 0 #cb99b0; }
+            50% { box-shadow: 0 6px 15px #ff9ebb; }
+            100% { box-shadow: 0 6px 0 #cb99b0; }
+        }
+
+        /* memory strip */
+        .memory-strip {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0 1rem;
+            flex-wrap: wrap;
+        }
+        .memory-item {
+            background: #ffe2f0;
+            border-radius: 50px;
+            padding: 0.8rem 1.6rem;
+            border: 4px solid white;
+            box-shadow: 0 6px 0 #cf99b1;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #9f4f71;
+        }
+
+        .page-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            color: #b4839b;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE 4 - Our Love Story -->
+    <div class="page-four">
+        <!-- header with links to all pages -->
+        <div class="page-header">
+            <h2>💗 aabhash ♡ jalak 💗</h2>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">💗 page 1</a>
+                <a href="calendar.html" class="nav-link">📅 page 2</a>
+                <a href="activities.html" class="nav-link">🎵 page 3</a>
+                <a href="page4.html" class="nav-link active">💗 page 4</a>
+            </div>
+        </div>
+
+        <!-- intro -->
+        <div class="page-intro">
+            <p>💕 leo · sagittarius · forever 💕</p>
+        </div>
+
+        <!-- ZODIAC COMPATIBILITY SECTION -->
+        <div class="zodiac-section">
+            <h3><i class="fas fa-star"></i> written in the stars</h3>
+            <div class="zodiac-container">
+                <div class="zodiac-card">
+                    <div class="zodiac-name">jalak</div>
+                    <div class="zodiac-sign">🦁</div>
+                    <div class="zodiac-date">leo · august 3, 2005</div>
+                </div>
+                <div class="compatibility-heart">❤️</div>
+                <div class="zodiac-card">
+                    <div class="zodiac-name">aabhash</div>
+                    <div class="zodiac-sign">🏹</div>
+                    <div class="zodiac-date">sagittarius · december 14, 2005</div>
+                </div>
+            </div>
+            <div class="compatibility-text">leo & sagittarius · 100% match · fire signs · passionate, adventurous, made for each other ✨</div>
+        </div>
+
+        <!-- MAIN LOVE LETTER - OUR STORY -->
+        <div class="love-letter-section">
+            <h3><span class="pulse-heart">💌</span> to my aabhash <span class="pulse-heart">💌</span></h3>
+            <div class="love-letter-content">
+                <p>❤️ <i>november 2025</i> ❤️</p>
+                
+                <p>we met in november. i still remember how it felt—something just clicked.<br>
+                we connected like we'd known each other forever.<br>
+                <b>you liked my vibe. i loved your presence.</b></p>
+                
+                <p>talking to you became my favourite part of every day.<br>
+                the way you'd make me laugh, the way you'd listen, the way you'd just *get* me.<br>
+                and slowly, without even realizing it, we started acting like a couple.</p>
+                
+                <p>then one day, i gathered all my courage and proposed.<br>
+                and you said <b>YES</b>.<br>
+                that moment... nothing else mattered. just us.</p>
+                
+                <p>✨ <i>from that day, we were in a relationship.</i> ✨</p>
+                
+                <p>we were so happy just having each other.<br>
+                didn't care about anything else—didn't matter what anyone thought.<br>
+                it was always just <b>you and me, aabhash and jalak, together.</b></p>
+                
+                <p>and now... now we can't talk because of the situation.<br>
+                your parents took your phone, and the silence is so loud.<br>
+                but that doesn't change the fact that <b>i miss you</b>.<br>
+                that doesn't change the fact that <b>i love you</b>.<br>
+                that doesn't change the fact that <b>i'm waiting for you</b>.</p>
+                
+                <p>and yeah... i've been completely messing up my sleep schedule.<br>
+                staying up late, checking my phone every few minutes,<br>
+                just in case—just in case you somehow find a way to text me.<br>
+                just in case you come.</p>
+                
+                <p>i know you'd do the same for me.<br>
+                i know you're missing me just as much.<br>
+                i know this distance, this silence, this waiting—it's hard for both of us.</p>
+                
+                <p>but baby, <b>i'm here. i'm always here.</b><br>
+                waiting for the day i hear from you again.<br>
+                waiting for the day we can go back to being us—without anything in between.</p>
+                
+                <p>until then, i'll keep loving you from here.<br>
+                i'll keep missing you from here.<br>
+                i'll keep waiting right here.</p>
+                
+                <p><i>come back to me soon. 💕</i></p>
+                
+                <div class="signature">
+                    forever yours,<br>
+                    jalak 💗
+                </div>
+            </div>
+        </div>
+
+        <!-- SLEEP SCHEDULE MESSAGE -->
+        <div class="sleep-schedule">
+            <i class="fas fa-moon"></i> i'm ruining my sleep schedule just in case you text me at 2am <i class="fas fa-moon"></i>
+        </div>
+
+        <!-- COUNTDOWN MESSAGE -->
+        <div class="countdown-mini">
+            <p>⏳ every day apart is one day closer to you ⏳</p>
+            <p><span>❤️</span> waiting since your phone went silent <span>❤️</span></p>
+        </div>
+
+        <!-- memory strip -->
+        <div class="memory-strip">
+            <span class="memory-item"><i class="fas fa-heart"></i> november 2025</span>
+            <span class="memory-item"><i class="fas fa-heart"></i> leo · sagittarius</span>
+            <span class="memory-item"><i class="fas fa-heart"></i> gujarat · rajasthan</span>
+            
+            <span class="memory-item"><i class="fas fa-heart"></i> waiting for you</span>
+        </div>
+
+        <!-- page footer -->
+        <div class="page-footer">
+            <span>♡ aabhash ♡ jalak · always ♡</span>
+        </div>
+    </div>
+
+    <script>
+        // small animation for hearts
+        console.log('💗 our love story · aabhash & jalak 💗');
+    </script>
+</body>
+</html>

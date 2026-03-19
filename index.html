@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>first page · gujarat ♡ rajasthan</title>
+    <!-- simple & cute fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <!-- 
+        ========== 1st PAGE CSS ==========
+        all styles for page one are here, nothing hidden
+    -->
+    <style>
+        /* === RESET & BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #fde2e9;  /* soft pink base */
+            font-family: 'Quicksand', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* === FALLING HEARTS BACKGROUND (eye catchy) === */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;  /* so clicks pass through */
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.4rem;
+            opacity: 0.5;
+            color: #ffa5b9;
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0.2; }
+        }
+
+        /* === MAIN CONTENT CARD (above hearts) === */
+        .page-one {
+            position: relative;
+            z-index: 5;
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: rgba(255, 250, 245, 0.75);
+            backdrop-filter: blur(5px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 20px 35px rgba(190, 110, 140, 0.25), 0 0 0 6px #ffffffd9, 0 25px 0 #d4a2b9;
+            padding: 2.5rem 2.2rem;
+            border: 4px solid white;
+        }
+
+        /* === HEADER with title & subtitle === */
+        .love-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 4px dashed #ffb6cc;
+            padding-bottom: 1rem;
+            margin-bottom: 1.8rem;
+        }
+        .love-header h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            background: linear-gradient(130deg, #bc6c97, #aa4c77);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.5px;
+            font-family: 'Patrick Hand', cursive;
+        }
+        .love-header p {
+            background: #ffe2f0;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #a54872;
+            border: 3px solid white;
+            box-shadow: 0 5px 0 #d49eb6;
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        /* === PHOTO SECTION (me & him) === */
+        .photo-frame {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            justify-content: center;
+            margin: 2.2rem 0 1.5rem;
+        }
+        .photo-card {
+            flex: 1 1 220px;
+            max-width: 260px;
+            background: #ffddee;
+            border-radius: 50px 50px 30px 30px;
+            padding: 1.2rem 1rem 1.5rem;
+            border: 5px solid white;
+            box-shadow: 0 12px 0 #cb8da8, 0 18px 25px #fbc1d2;
+            text-align: center;
+        }
+        .photo-placeholder {
+            width: 100%;
+            aspect-ratio: 1/1.1;
+            background: #f8d3e2;
+            border-radius: 40px 40px 20px 20px;
+            border: 5px solid #fff3f8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #b1507a;
+            font-size: 3rem;
+            box-shadow: inset 0 -4px 0 #e2aebe;
+            margin-bottom: 1rem;
+        }
+        .photo-placeholder span {
+            font-size: 3.5rem;
+        }
+        .photo-placeholder small {
+            font-size: 1rem;
+            background: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #af6182;
+            border: 2px solid #ffbed2;
+            margin-top: 0.3rem;
+        }
+        .photo-card p {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #9e5273;
+            background: #fff2f9;
+            padding: 0.3rem 0;
+            border-radius: 60px;
+            border: 3px solid white;
+            font-family: 'Patrick Hand', cursive;
+        }
+        .photo-card .location-tag {
+            font-size: 1rem;
+            background: #fff;
+            border-radius: 30px;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            margin-top: 0.3rem;
+            border: 2px solid #ffb0c8;
+            color: #a9476e;
+        }
+
+        /* === FEELINGS BOX (the long letter) === */
+        .feelings-box {
+            background: #fef0f7f2;
+            border-radius: 70px 70px 40px 40px;
+            padding: 2rem 2.2rem;
+            border: 5px solid white;
+            box-shadow: 0 10px 0 #d4a0b7, inset 0 2px 12px #ffe5f0;
+            margin: 2rem 0 1.5rem;
+        }
+        .feelings-box h2 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: #be799b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 3px dotted #feb8ce;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Patrick Hand', cursive;
+        }
+        .feelings-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #5e3f4e;
+            background: #fff6fcb3;
+            padding: 1.5rem 1.8rem;
+            border-radius: 50px;
+            border: 2px solid #ffddea;
+            white-space: pre-line;
+        }
+        .feelings-text i {
+            color: #c25983;
+        }
+        .highlight {
+            background: #ffe2f0;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            font-weight: 500;
+            border: 2px solid white;
+        }
+
+        /* === GUJARAT & RAJASTHAN SPECIAL BADGES === */
+        .homelands {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2rem 0 0.8rem;
+            flex-wrap: wrap;
+        }
+        .homeland-badge {
+            background: #ffd5e2;
+            padding: 0.8rem 2.2rem;
+            border-radius: 100px;
+            font-size: 1.5rem;
+            border: 4px solid white;
+            box-shadow: 0 6px 0 #c68da7;
+            font-family: 'Patrick Hand', cursive;
+            color: #964b69;
+        }
+
+        /* === LITTLE EXTRA FOOTER === */
+        .little-extra {
+            background: #ffe6f1;
+            border-radius: 100px;
+            padding: 1rem 2rem;
+            border: 4px solid white;
+            text-align: center;
+            font-size: 1.3rem;
+            margin: 2rem 0 0;
+            color: #93486b;
+            box-shadow: 0 7px 0 #cc99b2;
+            font-weight: 500;
+        }
+
+        /* === NAVIGATION TO PAGE 2 (CONNECTION) - FIXED LINK === */
+        .nav-to-page2 {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0 0.5rem;
+        }
+        .nav-to-page2 a {
+            background: #ffc1d4;
+            padding: 1rem 3rem;
+            border-radius: 80px;
+            font-size: 1.8rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #722f4f;
+            border: 5px solid white;
+            box-shadow: 0 9px 0 #b37b96;
+            text-decoration: none;
+            transition: 0.1s;
+            display: inline-block;
+        }
+        .nav-to-page2 a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 0 #b37b96;
+            background: #ffc9da;
+        }
+
+        /* === PAGE MARKER (bottom right) === */
+        .page-marker {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+            color: #b27f96;
+            font-size: 1.2rem;
+        }
+
+        /* === SMALL SCREEN FIX === */
+        @media (max-width: 550px) {
+            .love-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- falling hearts background -->
+    <div class="hearts-bg" id="heartContainer"></div>
+
+    <!-- FIRST PAGE CONTENT -->
+    <div class="page-one">
+        <div class="love-header">
+            <h1>our little love ✨</h1>
+            <p>gujarat 💫 rajasthan</p>
+        </div>
+
+        <!-- photo section: me (gujarat) & him (rajasthan) -->
+        <div class="photo-frame">
+            <!-- me (from gujarat) -->
+            <div class="photo-card">
+                <div class="photo-placeholder">
+                    <span>🌸</span>
+                    <span>📸</span>
+                    <small>me · gujarat</small>
+                </div>
+                <p>i'm from gujarat</p>
+                <div class="location-tag">🦚 ગુજરાત</div>
+            </div>
+            <!-- him (from rajasthan) -->
+            <div class="photo-card">
+                <div class="photo-placeholder">
+                    <span>🌵</span>
+                    <span>📷</span>
+                    <small>him · rajasthan</small>
+                </div>
+                <p>he's from rajasthan</p>
+                <div class="location-tag">🐪 राजस्थान</div>
+            </div>
+        </div>
+
+        <!-- My Half of the Sky 💌 letter (with all the paragraphs) -->
+        <div class="feelings-box">
+            <h2>💌 my half of the sky</h2>
+            <div class="feelings-text">
+                <i>"distance means so little when someone means so much."</i><br><br>
+                <b>Every morning</b> I wake up and check my phone—even though I know you're likely asleep in your timezone. Your smile lives in my gallery, and your voice echoes in my favorite songs. We're miles apart, but I feel you in the little things: the way the wind feels like a hug, or how a random song makes me turn up the volume because it's "our vibe."<br><br>
+
+                <b>The Quiet Rebellion</b><br>
+                I know right now we're navigating the silence of the day because your parents took your phone. It's hard, and the hours feel longer when I can't reach you. But then night falls, and you find a way. I don't take for granted the risks you take just to whisper "hello" or send that one text when the house is finally quiet. Knowing you're out there, defying the rules just to keep our connection alive, makes me love you even more.<br><br>
+
+                <b>The Promise</b><br>
+                One day, this journal won't be a collection of "miss you" notes. These photos won't be trapped on separate screens; they'll be framed together on a shelf. Until then, I'll keep writing, keep loving, and keep counting the days. You aren't just a notification on a screen—you're the person who risks it all for us.<br><br>
+
+                <span class="highlight">You're my favorite thought, always.</span><br><br>
+
+                ——— ✨ ———<br>
+                <i>A Little Extra Something...</i><br>
+                Since you mentioned the risk they take, I added a bit about how that defiance actually strengthens the bond. It turns a difficult situation into proof of how much you mean to each other.
+            </div>
+        </div>
+
+        <!-- gujarat + rajasthan cultural badges -->
+        <div class="homelands">
+            <span class="homeland-badge">🥘 ધોકલા · ફાફડા</span>
+            <span class="homeland-badge">🌶️ दाल बाटी · गट्टे</span>
+        </div>
+
+        <!-- a little extra something footer -->
+        <div class="little-extra">
+            💘 from gujarat with love · to rajasthan with heart 💘
+        </div>
+
+        <!-- CONNECTION TO PAGE 2: big button - FIXED to calendar.html -->
+        <div class="nav-to-page2">
+            <a href="calendar.html">📅 go to calendar · page 2 💌</a>
+        </div>
+
+        <!-- page marker -->
+        <div class="page-marker">
+            <span>♡ page 1/4 · gujarat ♡ rajasthan</span>
+        </div>
+    </div>
+
+    <!-- separate JS for falling hearts -->
+    <script>
+        // ========== FALLING HEARTS SCRIPT ==========
+        (function() {
+            const container = document.getElementById('heartContainer');
+            if (!container) return;
+
+            const heartSymbols = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🩷', '💗', '💖', '💕', '💘', '💞'];
+            const totalHearts = 35;
+
+            for (let i = 0; i < totalHearts; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                const size = Math.random() * 1.6 + 1;
+                heart.style.fontSize = size + 'rem';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                heart.style.animationDelay = (Math.random() * -10) + 's';
+                heart.style.opacity = Math.random() * 0.5 + 0.2;
+                container.appendChild(heart);
+            }
+        })();
+    </script>
+</body>
+</html>
